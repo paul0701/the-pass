@@ -20,30 +20,29 @@ async function page(fresh) {
   p.on("pageerror", (e) => p.errors.push(e.message));
   if (!fresh) await p.addInitScript(() => { if (!localStorage.getItem("thepass.save.v1")) localStorage.setItem("thepass.save.v1", JSON.stringify({ seenIntro: true })); });
   await p.goto(url);
-  await p.waitForSelector(".hero");
+  await p.waitForSelector(".home");
   return p;
 }
 const kind = (p) => p.evaluate(() => { const G = window.__pass.state(); return G && !G.over ? G.kind : null; });
 
 test("the daily starts from the big card", { skip }, async () => {
   const p = await page();
-  await p.click(".hero [data-act=dailybrief]");
+  await p.click(".tkt [data-act=dailybrief]");
   await p.click("[data-act=dailygo]");
   await p.waitForTimeout(200);
   assert.equal(await kind(p), "daily");
   assert.deepEqual(p.errors, []);
 });
 
-test("Practice menu starts a free service, and the Stage starts from it", { skip }, async () => {
+test("the Practice shelf starts a free service, and the Stage shelf starts a lesson", { skip }, async () => {
   const p = await page();
-  await p.click(".hint [data-act=practice]");
+  await p.click(".shelf [data-act=practice]");
   await p.click("[data-act=mode][data-i='0']");
   await p.waitForTimeout(200);
   assert.equal(await kind(p), "practice");
   await p.click("#btnPause");
   await p.click("[data-act=quit]");
-  await p.click(".hint [data-act=practice]");
-  await p.click("[data-act=stages]");
+  await p.click(".shelf [data-act=stages]");
   await p.click("[data-act=stage][data-i='0']");
   await p.waitForTimeout(200);
   assert.equal(await kind(p), "stage");
@@ -52,8 +51,8 @@ test("Practice menu starts a free service, and the Stage starts from it", { skip
 
 test("every menu button has something behind it", { skip }, async () => {
   const p = await page();
-  for (const [open, sel] of [["", ".links [data-act=stats]"], ["", ".links [data-act=account]"], ["", ".hint [data-act=practice]"], ["", ".hint [data-act=stages]"]]) {
-    await p.goto(url); await p.waitForSelector(".hero");
+  for (const [open, sel] of [["", ".links [data-act=stats]"], ["", ".links [data-act=account]"], ["", ".shelf [data-act=practice]"], ["", ".shelf [data-act=stages]"]]) {
+    await p.goto(url); await p.waitForSelector(".home");
     await p.click(sel);
     await p.waitForTimeout(100);
     assert.ok(await p.$("#ov .card h1"), sel + " opened a screen");
@@ -63,7 +62,7 @@ test("every menu button has something behind it", { skip }, async () => {
 
 test("a new player who waits on one ticket gets told to fire the next", { skip }, async () => {
   const p = await page();
-  await p.click(".hint [data-act=practice]");
+  await p.click(".shelf [data-act=practice]");
   await p.click("[data-act=mode][data-i='0']");
   const said = await p.evaluate(() => {
     const P = window.__pass; P.headless(true); const G = P.state();
@@ -85,9 +84,9 @@ test("first visit: tap to start, the kitchen intro plays, then the start screen"
   assert.ok(await p.$("#intro"), "the intro is playing");
   assert.equal(await p.$("#intro .gate"), null);
   await p.waitForSelector("#intro", { state: "detached", timeout: 9000 });
-  assert.ok(await p.$(".hero"), "start screen underneath");
+  assert.ok(await p.$(".home"), "start screen underneath");
   await p.reload();
-  await p.waitForSelector(".hero");
+  await p.waitForSelector(".home");
   assert.equal(await p.$("#intro"), null, "the intro only plays once");
   assert.deepEqual(p.errors, []);
 });
@@ -97,7 +96,7 @@ test("the intro can be skipped", { skip }, async () => {
   await p.click("#intro .gate button");
   await p.click("#intro .iskip");
   await p.waitForSelector("#intro", { state: "detached", timeout: 2000 });
-  await p.click(".hero [data-act=dailybrief]");
+  await p.click(".tkt [data-act=dailybrief]");
   assert.ok(await p.$("[data-act=dailygo]"));
   assert.deepEqual(p.errors, []);
 });
@@ -152,7 +151,7 @@ test("leaving the daily early never scores better than playing on badly", { skip
 
 test("plates can't be held back: tapping a ready plate never turns SEND into SPLIT", { skip }, async () => {
   const p = await page();
-  await p.click(".hint [data-act=practice]");
+  await p.click(".shelf [data-act=practice]");
   await p.click("[data-act=mode][data-i='0']");
   const out = await p.evaluate(() => {
     const P = window.__pass; P.headless(true); const G = P.state();
@@ -170,7 +169,7 @@ test("plates can't be held back: tapping a ready plate never turns SEND into SPL
 
 test("share buttons open each network with the card", { skip }, async () => {
   const p = await page();
-  await p.click(".hero [data-act=dailybrief]");
+  await p.click(".tkt [data-act=dailybrief]");
   await p.click("[data-act=dailygo]");
   await p.evaluate(() => {
     window.__opened = []; window.open = (u) => { window.__opened.push(u); return {}; };
@@ -185,4 +184,35 @@ test("share buttons open each network with the card", { skip }, async () => {
   assert.match(opened[2], /^https:\/\/www\.linkedin\.com\/feed\/\?shareActive=true&text=The%20Pass/);
   assert.match(opened[3], /^https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=/);
   assert.deepEqual(p.errors, []);
+});
+
+test("the Blue Ribbon: earned by playing a daily in beta week, kept, and on the share card", { skip }, async () => {
+  const p = await page();
+  const out = await p.evaluate(() => {
+    const P = window.__pass;
+    const inWeek = { number: 3, short: "Tue", rating: 80, grid: "gga", date: "2026-12-01" };
+    const after = { number: 9, short: "Mon", rating: 80, grid: "gga", date: "2026-12-07" };
+    return { inWeek: P.shareText(inWeek), after: P.shareText(after) };
+  });
+  assert.match(out.inWeek, /Blue Ribbon · Opening Brigade/);
+  assert.doesNotMatch(out.after, /Blue Ribbon/);
+  assert.deepEqual(p.errors, []);
+});
+
+test("starting a daily in beta week earns the ribbon, shown on home and the report", { skip }, async () => {
+  const p = await (await browser.newContext({ ...pw.devices["Pixel 7"] })).newPage();
+  const errors = []; p.on("pageerror", (e) => errors.push(e.message));
+  await p.clock.install({ time: new Date("2026-11-30T10:00:00Z") });
+  await p.addInitScript(() => localStorage.setItem("thepass.save.v1", JSON.stringify({ seenIntro: true })));
+  await p.goto(url);
+  await p.waitForSelector(".home");
+  assert.match(await p.textContent(".tkt"), /earn the Blue Ribbon/);
+  await p.click(".tkt [data-act=dailybrief]");
+  await p.click("[data-act=dailygo]");
+  await p.evaluate(() => { const P = window.__pass; P.headless(true); const G = P.state(); while (G.t < 20) P.update(0.05); P.headless(false); P.endGame("left"); });
+  assert.ok(await p.$("#ov .ribbon"), "report shows the ribbon");
+  assert.equal(await p.evaluate(() => window.__pass.save().ribbon), "2026-11-30");
+  await p.click("[data-act=again]");
+  assert.ok(await p.$(".hfoot .ribbon"), "home shows the ribbon");
+  assert.deepEqual(errors, []);
 });

@@ -54,3 +54,9 @@ test("progress merge keeps the best of both", () => {
   assert.equal(m.stage, 4);
   assert.equal(m.muted, true);
 });
+
+test("the Blue Ribbon syncs across devices and the earliest date wins", () => {
+  assert.equal(mergeProgress({ ribbon: "2026-12-02" }, { ribbon: "2026-11-30" }).ribbon, "2026-11-30");
+  assert.equal(mergeProgress({ ribbon: "" }, { ribbon: "2026-12-01" }).ribbon, "2026-12-01");
+  assert.equal(mergeProgress({ ribbon: "2026-12-01" }, { ribbon: "nonsense" }).ribbon, "2026-12-01");
+});
