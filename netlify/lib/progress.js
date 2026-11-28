@@ -1,6 +1,6 @@
 // Cross-device progress: best scores, unlocks, Stage progress and settings.
 // Both sides keep a copy; merging always keeps the better of the two, so no device can wipe another.
-export const emptyProgress = () => ({ best: [0, 0, 0], streak: 0, unlocked: 0, played: 0, stage: 0, muted: false, seen: false });
+export const emptyProgress = () => ({ ribbon: "", best: [0, 0, 0], streak: 0, unlocked: 0, played: 0, stage: 0, muted: false, seen: false });
 
 const int = (v, lo, hi) => {
   const n = Math.round(Number(v));
@@ -18,13 +18,16 @@ export function cleanProgress(p) {
   out.stage = int(p.stage, 0, 99);
   out.muted = !!p.muted;
   out.seen = !!p.seen;
+  out.ribbon = typeof p.ribbon === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.ribbon) ? p.ribbon : "";
   return out;
 }
 
 // Keeps the best of both. Settings (muted) follow the device that sent them.
 export function mergeProgress(server, incoming) {
   const a = cleanProgress(server), b = cleanProgress(incoming);
+  const rib = [a.ribbon, b.ribbon].filter(Boolean).sort()[0] || "";
   return {
+    ribbon: rib,
     best: a.best.map((v, i) => Math.max(v, b.best[i])),
     streak: Math.max(a.streak, b.streak),
     unlocked: Math.max(a.unlocked, b.unlocked),

@@ -181,6 +181,42 @@ button{font-family:inherit;color:inherit}
 .social .li{font:800 17px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;letter-spacing:-.5px}
 .social .cp{background:#e6e3da}
 .social .cp svg{fill:none;stroke:#1d1d1d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home{width:100%;max-width:420px;align-self:flex-start;margin:auto;position:relative;padding:14px 18px 18px;color:#f6f4ee;
+  background:linear-gradient(90deg,#8d969e 0,#c9cfd4 5px,#5d656d 9px,transparent 10px,transparent calc(100% - 10px),#5d656d calc(100% - 9px),#c9cfd4 calc(100% - 5px),#8d969e 100%)}
+.home .hl{text-align:center;font:800 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;padding-left:.3em}
+.home .hs{text-align:center;font-size:12px;color:#c8c4ba;margin:4px 0 10px}
+.lamps{display:flex;justify-content:space-around;height:12px;margin:0 -8px;background:#1b1e22;border-radius:3px;box-shadow:0 2px 0 #000}
+.lamps i{width:24%;height:4px;margin-top:8px;border-radius:2px;background:#ffcf7a;box-shadow:0 0 14px 4px #ffb34799;animation:hlamp 3.2s infinite ease-in-out}
+@keyframes hlamp{50%{box-shadow:0 0 18px 7px #ffb347aa}}
+.shelf{position:relative;padding:12px 6px 22px;margin:0 -8px}
+.shelf::after{content:'';position:absolute;left:0;right:0;bottom:0;height:14px;border-radius:3px;background:linear-gradient(180deg,#e3e7ea,#8b939a 70%,#5b6269);box-shadow:0 5px 8px #0009}
+.shelf.s1{background:radial-gradient(ellipse at 50% -10%,#ffb34766,transparent 70%)}
+.shelf.s1 .glowtag{position:absolute;top:2px;right:10px;font:700 9px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#ffcf7a}
+.slab{font:700 9.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.24em;color:#9aa3ab;margin:0 4px 6px}
+.tkt{background:#f6f4ee;color:#1d1d1d;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:12px 14px 20px;text-align:center;position:relative;box-shadow:0 6px 14px #000a;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.tkt::before{content:'';position:absolute;left:12px;right:12px;top:8px;height:4px;background:#c0392b}
+.tkt .k{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;color:#555;margin-top:6px}
+.tkt .n{font:800 36px/1.05 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:4px 0 2px}
+.tkt .d{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tkt .f{font-size:11px;color:#666;margin-top:6px}
+.tkt .stars{color:#b9801a;font-size:22px;letter-spacing:.1em}
+.tkt .sq{font-size:13px;margin:6px 0 2px}
+.tkt .hb{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:7px;background:#c0392b;color:#fff;font:800 16px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;cursor:pointer}
+.tkt .hrow{display:flex;gap:6px;margin-top:6px}
+.tkt .hrow button{flex:1;padding:9px 4px;border:2px solid #1d1d1d;border-radius:7px;background:transparent;color:#1d1d1d;font:700 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;cursor:pointer}
+.tkt .rb{color:#1f4fa3;font-weight:700}
+.item{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;color:#f6f4ee;text-align:left;cursor:pointer;padding:4px 6px;font-family:inherit}
+.item svg{width:64px;height:48px;flex:none}
+.item b{display:block;font:800 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em}
+.item small{display:block;font-size:12px;color:#c8c4ba;margin-top:2px}
+.item .go2{margin-left:auto;font:700 20px ui-monospace,Menlo,Consolas,monospace;color:#ffcf7a}
+.item .new{display:inline-block;font:800 9px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;background:#c0392b;color:#fff;border-radius:3px;padding:2px 5px;margin-left:6px;vertical-align:3px}
+.hfoot{margin-top:14px;text-align:center}
+.hfoot .meta{font-size:11.5px;color:#9aa3ab;margin-bottom:10px}
+.hfoot .links button{border-color:#9aa3ab;color:#f6f4ee}
+.ribbon{display:inline-flex;align-items:center;gap:8px;background:#f6f4ee;color:#1f4fa3;border-radius:20px;padding:4px 12px 4px 6px;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;margin:0 0 10px}
+.ribbon svg{width:26px;height:30px}
 .slabel{text-align:center;font-size:10px;letter-spacing:.18em;color:#777;margin-top:10px}
 .hint a{color:#c0392b;font-weight:700}
 .links button{flex:1;border:2px solid #1d1d1d;background:transparent;border-radius:6px;padding:8px 4px;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;cursor:pointer;color:#1d1d1d}
@@ -347,6 +383,13 @@ const DAYS = [
 const todayUtc = () => new Date().toISOString().slice(0,10);
 const dayIndex = d => new Date(d+'T00:00:00Z').getUTCDay();
 // Before launch day the daily runs as a preview, so it never shows #0 or a negative number.
+/* The Blue Ribbon: everyone who plays a daily in the opening week of the beta keeps it for good. In French
+   kitchens the best cooks were given the cordon bleu, a blue ribbon. (Our own ribbon; nothing to do with the school.) */
+const BETA = {from:'2026-11-29', to:'2026-12-05'};
+const inBeta = d => !!d && d>=BETA.from && d<=BETA.to;
+let ribbonJustEarned = false;
+function ribbonSvg(){ return '<svg viewBox="0 0 26 30" aria-hidden="true"><path d="M7 16 L3 29 L8 26 L11 29 L13 18 Z M19 16 L23 29 L18 26 L15 29 L13 18 Z" fill="#1f4fa3"/><circle cx="13" cy="11" r="10" fill="#2f6fd6"/><circle cx="13" cy="11" r="7" fill="none" stroke="#f6f4ee" stroke-width="1.4" stroke-dasharray="2 1.6"/><circle cx="13" cy="11" r="3.2" fill="#f6f4ee"/></svg>'; }
+const ribbonBadge = () => save.ribbon ? '<div class="ribbon">'+ribbonSvg()+'BLUE RIBBON · OPENING BRIGADE</div>' : '';
 const dnum = n => n>=1 ? '#'+n : 'Preview';
 const dailyNumber = d => Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(LAUNCH+'T00:00:00Z'))/864e5)+1;
 function dailyInfo(date){ const x=DAYS[dayIndex(date)]; return {date, number:dailyNumber(date), dow:dayIndex(date), short:x.short, name:x.name, title:x.title}; }
@@ -401,10 +444,10 @@ const seeded = key => mulberry32(hashSeed(key));
 const rng = key => seeded(G.seed+'|'+key);
 
 /* ---------- persistence ---------- */
-let save = {best:[0,0,0], streak:0, unlocked:0, muted:false, played:0, seen:false, seenIntro:false, stage:0, daily:null, dstreak:null, dstats:null};
+let save = {ribbon:'', best:[0,0,0], streak:0, unlocked:0, muted:false, played:0, seen:false, seenIntro:false, stage:0, daily:null, dstreak:null, dstats:null};
 function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(s&&typeof s==='object') save=Object.assign(save,s); }catch(e){} }
 function writeSave(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){} }
-const progressOf = () => ({best:save.best, streak:save.streak, unlocked:save.unlocked, played:save.played, stage:save.stage, muted:save.muted, seen:save.seen});
+const progressOf = () => ({ribbon:save.ribbon, best:save.best, streak:save.streak, unlocked:save.unlocked, played:save.played, stage:save.stage, muted:save.muted, seen:save.seen});
 function mergeProgress(p){
   if(!p) return;
   save.best = save.best.map((v,i)=>Math.max(v, (p.best&&p.best[i])||0));
@@ -412,6 +455,7 @@ function mergeProgress(p){
   save.played=Math.max(save.played,p.played||0); save.stage=Math.max(save.stage,p.stage||0);
   if(typeof p.muted==='boolean'){ save.muted=p.muted; A.muted=p.muted; setMuteIcon(); }
   save.seen = save.seen || !!p.seen;
+  if(p.ribbon && (!save.ribbon || p.ribbon<save.ribbon)) save.ribbon=p.ribbon;
   writeSave();
 }
 // Guests: a local record of today's daily so it cannot be replayed in this browser.
@@ -1124,33 +1168,40 @@ function todayStatus(){
 function currentStreak(){ return NET.token ? NET.streak : localStreak(todayUtc()); }
 
 /* The daily takes pride of place. Everything else (the Stage and free services) lives under Practice. */
+/* Home is the pass itself: the daily ticket under the heat lamps on the top shelf, Practice on the middle
+   shelf, the Stage on the bottom one. */
 function startScreen(){
   const date=todayUtc(), info=dailyInfo(date), st=todayStatus();
   const fresh = !save.played && !save.stage;
-  let h='<div class="card"><h1>THE PASS</h1><div class="sub">Head chef. Tonight\'s service. Full book. <span class="tag" style="vertical-align:1px">BETA</span></div>';
+  let h='<div class="home"><div class="hl">THE PASS</div><div class="hs">Head chef. Tonight\'s service. Full book. <span class="tag" style="vertical-align:1px">BETA</span></div>';
+  h+='<div class="lamps"><i></i><i></i><i></i></div>';
+  h+='<div class="shelf s1"><span class="glowtag">HOT</span><div class="tkt">';
   if(st&&st.finished){
-    h+='<div class="hero done"><div class="k">DAILY '+dnum(info.number).toUpperCase()+' · '+info.short.toUpperCase()+'</div><div class="n">'+st.pct+'%</div><div class="stars">'+stars(st.pct)+'</div>';
+    h+='<div class="k">DAILY '+dnum(info.number).toUpperCase()+' · '+info.short.toUpperCase()+'</div><div class="n">'+st.pct+'%</div><div class="stars">'+stars(st.pct)+'</div>';
     if(st.grid) h+='<div class="sq">'+squares(st.grid).replace(/\n/g,'<br>')+'</div>';
     h+='<button class="hb" data-act="share">SHARE</button><div class="hrow"><button data-act="report">REPORT</button><button data-act="image">IMAGE</button><button data-act="stats">STATS</button></div>';
-    h+='<div class="f">Next service in '+nextIn()+'</div></div>';
+    h+='<div class="f">Next service in '+nextIn()+'</div>';
   } else if(st&&st.started){
-    h+='<div class="hero done"><div class="k">DAILY '+dnum(info.number).toUpperCase()+' · '+info.short.toUpperCase()+'</div><div class="d" style="margin-top:8px">You left the pass mid-service.<br>It still counts. Back tomorrow, chef.</div>';
-    h+='<div class="hrow" style="margin-top:12px"><button data-act="stats">STATS</button></div><div class="f">Next service in '+nextIn()+'</div></div>';
+    h+='<div class="k">DAILY '+dnum(info.number).toUpperCase()+' · '+info.short.toUpperCase()+'</div><div class="d" style="margin-top:8px">You left the pass mid-service.<br>It still counts. Back tomorrow, chef.</div>';
+    h+='<div class="hrow" style="margin-top:12px"><button data-act="stats">STATS</button></div><div class="f">Next service in '+nextIn()+'</div>';
   } else {
-    h+='<div class="hero"><div class="k">DAILY SERVICE</div><div class="n">'+dnum(info.number).toUpperCase()+'</div><div class="d">'+info.name+' · '+info.title+'</div>';
-    h+='<button class="hb" data-act="dailybrief">START SERVICE</button><div class="f">Same tickets for everyone. One go a day.</div></div>';
-    if(fresh) h+='<div class="hint">First time on the pass? <a href="#" data-act="stages">Try the Stage</a> first.</div>';
+    h+='<div class="k">DAILY SERVICE</div><div class="n">'+dnum(info.number).toUpperCase()+'</div><div class="d">'+info.name+' · '+info.title+'</div>';
+    h+='<button class="hb" data-act="dailybrief">START SERVICE</button><div class="f">Same tickets for everyone. One go a day.</div>';
+    if(inBeta(date) && !save.ribbon) h+='<div class="f rb">Play this week to earn the Blue Ribbon 🎗</div>';
   }
+  h+='</div></div>';
+  h+='<div class="shelf s2"><button class="item" data-act="practice"><svg viewBox="0 0 64 48" aria-hidden="true"><ellipse cx="32" cy="42" rx="28" ry="5" fill="#d9d6ce"/><ellipse cx="32" cy="36" rx="28" ry="5" fill="#f6f4ee"/><ellipse cx="32" cy="30" rx="28" ry="5" fill="#e9e6de"/><ellipse cx="32" cy="24" rx="28" ry="5" fill="#f6f4ee"/><ellipse cx="32" cy="23" rx="14" ry="2.5" fill="#e2ded4"/></svg>';
+  h+='<span><b>PRACTICE</b><small>Free services. As many as you like.</small></span><span class="go2">›</span></button></div>';
+  h+='<div class="shelf s3"><button class="item" data-act="stages"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="20" y="22" width="24" height="18" rx="2" fill="#f6f4ee"/><circle cx="22" cy="18" r="9" fill="#f6f4ee"/><circle cx="42" cy="18" r="9" fill="#f6f4ee"/><circle cx="32" cy="13" r="11" fill="#fff"/><rect x="20" y="36" width="24" height="4" fill="#d9d6ce"/></svg>';
+  h+='<span><b>THE STAGE'+(fresh?'<span class="new">START HERE</span>':'')+'</b><small>'+(save.stage?Math.min(save.stage,STAGES.length)+' of '+STAGES.length+' lessons done. ':'')+'Learn the pass with the head chef.</small></span><span class="go2">›</span></button></div>';
   const sk=currentStreak();
-  h+='<div class="stats">'+(sk?'Daily streak '+sk+' day'+(sk>1?'s':'')+' · ':'')+(NET.token?'Signed in as '+esc(NET.name):'Playing as a guest')+'</div>';
-  h+='<div class="links" style="margin-top:14px"><button data-act="stats">STATS</button><button data-act="account">'+(NET.token?'ACCOUNT':'SIGN IN')+'</button>'+(CHARITY.enabled?'<button data-act="charity">SUPPORT</button>':'')+'</div>';
-  h+='<div class="hint" style="margin-top:14px"><a href="#" data-act="practice" style="color:#555;font-weight:600">Practice &amp; the Stage →</a></div>';
+  h+='<div class="hfoot">'+ribbonBadge()+'<div class="meta">'+(sk?'Daily streak '+sk+' day'+(sk>1?'s':'')+' · ':'')+(NET.token?'Signed in as '+esc(NET.name):'Playing as a guest')+'</div>';
+  h+='<div class="links"><button data-act="stats">STATS</button><button data-act="account">'+(NET.token?'ACCOUNT':'SIGN IN')+'</button>'+(CHARITY.enabled?'<button data-act="charity">SUPPORT</button>':'')+'</div></div>';
   h+='</div>';
-  showOverlay(h);
+  showOverlay(h,true);
 }
 function practiceMenu(){
   let h='<div class="card"><h1>PRACTICE</h1><div class="sub">As many as you like. Never touches your daily.</div><div class="rule"></div>';
-  h+='<div class="sect">LEARN</div><div class="modes"><button class="mode'+(!save.stage?' next':'')+'" data-act="stages"><b>The Stage'+(save.stage?' ('+Math.min(save.stage,STAGES.length)+'/'+STAGES.length+')':'')+'</b><small>Short guided services. The head chef talks you through one skill at a time.</small></button></div>';
   h+='<div class="sect">FREE SERVICES</div><div class="modes">';
   MODES.forEach((m,i)=>{
     const locked=i>save.unlocked;
@@ -1177,7 +1228,7 @@ function stageMenu(){
     const done=i<save.stage, next=i===save.stage;
     h+='<button class="mode'+(next?' next':'')+'" data-act="stage" data-i="'+i+'"><b>'+(i+1)+'. '+s.name+(done?' ✓':'')+'</b><small>'+s.sub+'</small></button>';
   });
-  h+='</div><button class="go alt" data-act="practice">BACK</button></div>';
+  h+='</div><button class="go alt" data-act="home">BACK</button></div>';
   showOverlay(h);
 }
 function pauseScreen(){
@@ -1185,7 +1236,7 @@ function pauseScreen(){
 }
 function shareText(r){
   const head='The Pass '+dnum(r.number)+' ('+r.short+') '+r.rating+'% '+stars(r.rating);
-  return head+'\n'+squares(r.grid)+(r.verdict?'\nChef: "'+r.verdict+'"':'')+'\n'+niceDate(r.date)+'\n'+siteUrl();
+  return head+'\n'+squares(r.grid)+(inBeta(r.date)?'\n🎗 Blue Ribbon · Opening Brigade':'')+(r.verdict?'\nChef: "'+r.verdict+'"':'')+'\n'+niceDate(r.date)+'\n'+siteUrl();
 }
 const siteUrl = () => location.origin+location.pathname.replace(/index\.html$/,'');
 let lastDaily=null;
@@ -1224,6 +1275,7 @@ function receiptCanvas(r){
     words.forEach(w=>{ const t=line?line+' '+w:w; if(x.measureText(t).width>R-L-120){ lines.push(line); line=w; } else line=t; }); lines.push(line);
     lines.slice(0,6).forEach(l=>{ y+=vf*1.35; text(l,'600 '+vf+'px '+sans,'#1d1d1d',y); });
   }
+  if(inBeta(r.date)) text('BLUE RIBBON · OPENING BRIGADE','700 24px '+mono,'#1f4fa3',B-92);
   text(siteUrl().replace(/^https?:\/\//,'').replace(/\/$/,''),'400 28px '+mono,'#777',B-46);
   return c;
 }
@@ -1424,6 +1476,7 @@ function endGame(reason){
   h+='<div class="rule"></div>';
   if(isBest&&rating>0) h+='<div class="note">New personal best.</div>';
   if(unlockMsg) h+='<div class="note">'+unlockMsg+'</div>';
+  if(G.kind==='daily' && ribbonJustEarned){ ribbonJustEarned=false; h+='<div style="text-align:center;margin-top:8px">'+ribbonBadge()+'<div class="stats" style="margin-top:0">You\'re in the opening brigade. It\'s yours for good.</div></div>'; }
   if(G.kind==='daily'){
     const sk=localStreak(G.info.date);
     h+='<div class="note dim" id="dailyNote">'+(NET.token?'Saving...':'Daily streak: '+sk+' day'+(sk===1?'':'s')+'.')+'</div>';
@@ -1450,6 +1503,7 @@ function statsScreen(){
   const max=Math.max(1,...s.dist);
   const left=nextIn();
   let h='<div class="card"><h1 style="font-size:20px">STATS</h1><div class="sub">'+(NET.token?esc(NET.name):'This phone')+'</div><div class="rule"></div>';
+  if(save.ribbon) h+='<div style="text-align:center;margin-top:8px">'+ribbonBadge()+'</div>';
   h+='<div class="snums"><div><b>'+s.played+'</b><small>Played</small></div><div><b>'+(s.finished?s.avg+'%':'-')+'</b><small>Average</small></div><div><b>'+s.streak+'</b><small>Current streak</small></div><div><b>'+s.bestStreak+'</b><small>Best streak</small></div></div>';
   h+='<div class="sect">STAR RATINGS</div><div class="dist">';
   for(let n=5;n>=0;n--){ const c=s.dist[n]||0; h+='<div class="drow"><span>'+('★'.repeat(n)||'none')+'</span><i class="'+(n===now?'now':'')+'" style="width:'+Math.max(8,Math.round(c/max*100))+'%">'+c+'</i></div>'; }
@@ -1538,6 +1592,7 @@ async function startDaily(btn){
     NET.daily={date:info.date,status:{started:true,finished:false}}; NET.streak=r.data.streak||NET.streak; if(r.data.stats) NET.stats=r.data.stats;
   }
   save.daily={date:info.date, number:info.number, short:info.short, started:true, finished:false};
+  if(inBeta(info.date) && !save.ribbon){ save.ribbon=info.date; ribbonJustEarned=true; Online.syncSoon(); }
   markLocalPlayed(info.date); writeSave();
   newGame(-1,{kind:'daily', daily:info});
 }
@@ -1716,7 +1771,7 @@ const Online = (function(){
       const p=await api('/api/progress');
       if(p.ok){ mergeProgress(p.data.progress); syncSoon(); }
     }
-    if(!G||G.over) { if(ovEl.style.display==='flex' && /THE PASS/.test(ovEl.textContent) && $('.hero')) startScreen(); }
+    if(!G||G.over) { if(ovEl.style.display==='flex' && /THE PASS/.test(ovEl.textContent) && $('.home')) startScreen(); }
   }
   let syncT=null;
   function syncSoon(){ if(!NET.token) return; clearTimeout(syncT); syncT=setTimeout(()=>{ api('/api/progress',{progress:progressOf()}).then(r=>{ if(r.ok) mergeProgress(r.data.progress); }); },600); }
